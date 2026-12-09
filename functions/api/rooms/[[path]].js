@@ -1,8 +1,9 @@
-const json = (data, status = 200) => new Response(JSON.stringify(data), {json = (data, status = 200) => new Response(JSON.stringify(data), {
+const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status,
   headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
 });
 const now = () => Date.now();
+
 
 export async function onRequest({ request, env, params }) {
   if (!env.DB) return json({ error: 'D1 바인딩 DB를 찾을 수 없습니다.' }, 500);
