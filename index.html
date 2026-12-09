@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>작은 방 · 같이 듣기</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><span>방 코드 <b id="code">----</b> · <b id="cnt">1</b>/5명 <button class="x" id="cp">링크 복사</button></span><span><button class="x" id="mychg">내 캐릭터</button><button class="x" id="leave">나가기</button><button class="x" id="chg" style="display:none">방 테마</button></span></header>
+<div class="who" id="who"></div>
+<div id="room" class="roomwrap" role="group" aria-label="작은 방">
+  <img id="roomimg" alt="">
+  <i class="spin" id="spin"></i>
+  <button id="turn" class="turnbtn" aria-label="턴테이블 열기 — 노래 추가"><span class="arrow">▼</span></button>
+  <button id="pcb" class="pcbtn" aria-label="컴퓨터 — 채팅 열기"><span>💬</span></button><div id="chars"></div><span class="note">♪</span><span class="note n2">♫</span><span class="note n3">♪</span>
+</div>
+<section class="deck" aria-label="재생기">
+<div id="stage"><div id="yt"></div></div>
+  <div class="row"><div class="tag" id="mode">듣는 중</div><div class="tag title" id="now">턴테이블을 눌러 첫 곡을 넣어보세요</div><div class="tag" id="tm"></div></div>
+  <div class="ctrl"><button class="btn" id="pp">일시정지</button><button class="btn" id="next">다음 곡</button><button class="btn alt" id="add">+ 곡 추가</button><button class="btn alt" id="chb">채팅</button><button class="btn alt" id="lst">목록 (0)</button></div>
+  
+</section>
+<div id="lobby" class="ov on"><h1>작은 방 · 같이 듣기</h1><p>방을 만들면 파티장이 되고, 코드를 알려주면 친구 4명까지 같이 들을 수 있어요.</p>
+  <button class="btn alt" id="melb" style="background:transparent;color:var(--ink);border-color:var(--ink)"></button><button class="btn" id="mk">새 방 만들기</button>
+  <input id="cin" placeholder="방 코드" maxlength="12" autocomplete="off"><button class="btn alt" id="jn" style="background:transparent;color:var(--ink);border-color:var(--ink)">코드로 입장</button>
+  <p id="lmsg" role="alert"></p></div>
+<div id="intro" class="ov"><h1>캐릭터를 골라요</h1><div class="cgrid" id="cgrid"></div><input id="nick" placeholder="닉네임 (10자까지)" maxlength="10" autocomplete="off"><div class="row"><button class="btn" id="go">시작하기</button><button class="btn alt" id="introx" style="background:transparent;color:var(--ink);border-color:var(--ink)">닫기</button></div></div>
+<div id="full" class="ov"><h1>방이 가득 찼어요</h1><p>한 방에는 최대 5명까지 들어올 수 있어요. 자리가 나면 다시 들어와 보세요.</p><button class="btn" id="back">처음으로</button></div>
+<div id="pick" role="dialog" aria-modal="true" aria-labelledby="pt"><h2 id="pt">방을 골라요</h2><div class="pgrid" id="pgrid"></div><button class="btn alt pickx" id="pickx">닫기</button></div>
+<div id="list" role="dialog" aria-label="곡 목록"><div class="chh"><b>곡 목록</b><button class="x" id="lclose" aria-label="닫기">✕</button></div><ul class="queue" id="queue" aria-label="대기열"></ul><p class="foot">방은 최대 5명까지 들어올 수 있고, 모두 파티장(★)이 고른 방 테마로 보여요. 누구나 곡을 넣고 일시정지·건너뛰기를 할 수 있으며 모두에게 같이 적용돼요. 늦게 들어온 사람은 지금 흐르는 지점부터 이어서 들어요. 파티장이 나가면 곡 목록은 모두 비워져요. 방 바닥이나 침대·소파 위를 누르면 캐릭터가 그곳으로 이동하고, 곡이 끝나면 다음 곡으로 자동으로 넘어가요. 화면을 나가도 노래는 계속 재생되고, 위쪽 "나가기"를 눌러야 노래가 꺼지고 방에서 나가요.</p></div>
+<div id="chat" role="dialog" aria-label="채팅"><div class="chh"><b>채팅</b><button class="x" id="cclose" aria-label="닫기">✕</button></div><div id="clog" aria-live="polite"></div><div class="chi"><input id="cin2" maxlength="200" placeholder="메시지 (200자까지)" autocomplete="off"><button class="btn" id="csend">보내기</button></div></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"><div class="card"><h2 id="sh">턴테이블에 노래 올리기</h2>
+  <input id="url" type="url" inputmode="url" placeholder="유튜브 링크를 붙여넣으세요" autocomplete="off"><input id="name" type="text" placeholder="곡 이름 (선택)" maxlength="24">
+  <p class="msg" id="msg" role="alert"></p><div class="row"><button class="btn" id="ok">대기열에 추가</button><button class="btn alt" id="cancel">닫기</button></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>
